@@ -11,3 +11,4 @@ ultralytics
 torch
 torchvision
 transformers
+argostranslate

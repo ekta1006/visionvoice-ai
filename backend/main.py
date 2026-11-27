@@ -46,12 +46,6 @@ LANGUAGES = {
 readers = {}
 
 
-@app.get("/")
-def home():
-    return {
-        "app": "VisionVoice AI",
-        "status": "Backend running",
-    }
 
 
 @app.get("/api/v1/health")
@@ -261,4 +255,28 @@ def translate_text(request: TranslationRequest):
     }
 
 
+
+
+# Serve the compiled Flutter web application.
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+WEB_DIR = Path(__file__).resolve().parent.parent / "mobile_app" / "build" / "web"
+
+if WEB_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=WEB_DIR / "assets"), name="flutter-assets")
+
+    @app.get("/", include_in_schema=False)
+    def flutter_home():
+        return FileResponse(WEB_DIR / "index.html")
+
+    @app.get("/{file_path:path}", include_in_schema=False)
+    def flutter_files(file_path: str):
+        requested_file = (WEB_DIR / file_path).resolve()
+
+        if requested_file.is_relative_to(WEB_DIR.resolve()) and requested_file.is_file():
+            return FileResponse(requested_file)
+
+        return FileResponse(WEB_DIR / "index.html")
 
