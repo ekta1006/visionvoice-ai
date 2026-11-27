@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ObjectDetectionScreen extends StatefulWidget {
@@ -54,6 +55,7 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
           'file',
           bytes,
           filename: image.name,
+          contentType: MediaType('image', image.name.toLowerCase().endsWith('.png') ? 'png' : image.name.toLowerCase().endsWith('.webp') ? 'webp' : 'jpeg'),
         ),
       );
 
@@ -150,3 +152,5 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
     );
   }
 }
+
+

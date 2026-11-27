@@ -166,15 +166,6 @@ request.fields['language'] = _selectedLanguage;
         'mr' => 'mr-IN',
         _ => 'en-US',
       };
-      final available =
-          await _flutterTts.isLanguageAvailable(speechLocale);
-      if (!mounted) return;
-      if (available != true && available != 1) {
-        throw Exception(
-          'Speech language $speechLocale is not available '
-          'on this device.',
-        );
-      }
       await _flutterTts.setLanguage(speechLocale);
       await _flutterTts.setSpeechRate(0.45);
       await _flutterTts.setVolume(1.0);
@@ -370,3 +361,4 @@ const SizedBox(height: 16),
     );
   }
 }
+
