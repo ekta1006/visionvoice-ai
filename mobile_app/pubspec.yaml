@@ -1,0 +1,41 @@
+
+name: visionvoice_ai
+description: Universal multilingual AI accessibility application.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: '>=3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP client for shared FastAPI backend
+  http: ^1.6.0
+
+  # Material icons
+  cupertino_icons: ^1.0.8
+
+  # Speech recognition
+  speech_to_text: ^7.0.0
+
+  # Text to speech
+  flutter_tts: ^4.2.5
+
+  # Local preferences and settings
+  shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
+  http_parser: ^4.1.2
+  material_ui: 1.11.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

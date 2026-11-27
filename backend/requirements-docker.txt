@@ -1,0 +1,13 @@
+﻿fastapi
+uvicorn
+python-multipart
+pydantic
+pillow
+numpy
+deep-translator
+easyocr
+pytesseract
+ultralytics
+torch
+torchvision
+transformers

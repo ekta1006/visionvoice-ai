@@ -1,0 +1,124 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Python virtual environment
+backend/venv/
+
+# Python cache files
+__pycache__/
+
+# Flutter build outputs
+mobile_app/build/
+
+# Development backup files
+*.bak
+
+# Root Python virtual environment
+.venv/
+
+# Unused root Flutter source
+/lib/
+
+# Unused root Android project
+/android/
+
+# Unused root Flutter platforms
+/ios/
+/linux/
+/macos/
+/web/
+/windows/
+
+/ios/
+
+/linux/
+
+/macos/
+
+/windows/
+
+/yolo11*.pt
+/test/
+/check_argos_models.py
+/check_argos_models.py
+/compare_models.py
+/compare_models_easy.py
+/compare_models_easy.py
+/enable_argos_hindi.py
+/test_argos_hindi.py
+/test_google_translation.py
+/test_microsoft_translation.py
+/test_translation_provider.py
+/gitignore_backup.txt
+/pubspec.yaml
+
+# Additional development backups
+backend/main.backup.py
+backend/main.before_*
+backend/main.broken_scene_backup.py
+backend/main.with_indentation_error.bak
+backend/scene_description.py.before_*
+backend/requirements.txt.before_*
+README.md.before_*
+
+# Additional files excluded from submission
+/backend/main.py.before_argos_hindi.txt
+/backend/ocr_test.png
+
+# Temporary Flutter source backups
+/mobile_app/lib/*.txt
+/mobile_app/lib/*.backup
+
+# Development-only scripts and reports
+/mobile_app/*.py
+/mobile_app/check_*.dart
+/mobile_app/module_ui_text_report.txt
+/mobile_app/flutter_01.png
+/install_argos_hindi.py
+/test_hindi_api_utf8.py
