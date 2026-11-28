@@ -1,0 +1,33 @@
+
+name: VisionVoice AI Docker Test
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t visionvoice-ai .
+
+      - name: Start Docker container
+        run: docker run -d --name visionvoice-test -p 8000:8000 visionvoice-ai
+
+      - name: Check backend health
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail http://localhost:8000/api/v1/health; then
+              exit 0
+            fi
+            sleep 5
+          done
+          docker logs visionvoice-test
+          exit 1
