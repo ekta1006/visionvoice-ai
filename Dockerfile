@@ -1,6 +1,6 @@
 ﻿
 # Stage 1: Build the Flutter web dashboard
-FROM ghcr.io/cirruslabs/flutter:stable AS flutter-build
+FROM ghcr.io/cirruslabs/flutter:3.50.1 AS flutter-build
 
 WORKDIR /src/mobile_app
 
