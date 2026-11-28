@@ -9,7 +9,7 @@ COPY mobile_app/ ./
 RUN flutter pub get && flutter build web --release
 
 # Stage 2: Run the FastAPI backend
-FROM python:3.13-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
