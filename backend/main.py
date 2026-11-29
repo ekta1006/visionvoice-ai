@@ -9,12 +9,13 @@ import easyocr
 import io
 import numpy as np
 
+from backend.object_detection import router as object_detection_router
 from backend.scene_description import router as scene_description_router
-app.include_router(scene_description_router)
+
 app = FastAPI(title="VisionVoice AI")
 
-
 app.include_router(object_detection_router)
+app.include_router(scene_description_router)
 
 app.add_middleware(
     CORSMiddleware,
