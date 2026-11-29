@@ -1,4 +1,5 @@
-
+import os
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 from deep_translator import MyMemoryTranslator
@@ -42,11 +43,15 @@ readers = {}
 
 @app.get("/")
 def home():
-    return {
-        "app": "VisionVoice AI",
-        "status": "Backend running",
-    }
+    index_file = "/app/mobile_app/build/web/index.html"
 
+    if not os.path.isfile(index_file):
+        raise HTTPException(
+            status_code=503,
+            detail="Flutter dashboard not found",
+        )
+
+    return FileResponse(index_file)
 
 @app.get("/api/v1/health")
 def health():
@@ -192,3 +197,10 @@ def translate_text(request: TranslationRequest):
         "source_language": request.source_language,
         "target_language": request.target_language,
     }
+
+
+app.mount(
+    "/",
+    StaticFiles(directory="/app/mobile_app/build/web", html=True),
+    name="flutter",
+)
