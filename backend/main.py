@@ -1,6 +1,7 @@
 import os
 from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from deep_translator import MyMemoryTranslator
 from fastapi.middleware.cors import CORSMiddleware
