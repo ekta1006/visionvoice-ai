@@ -29,9 +29,12 @@ jobs:
           done
           docker logs visionvoice-test
           exit 1
-      - name: Check Flutter dashboard
+           - name: Check Flutter dashboard
         run: |
- 
+          curl --fail --silent --show-error http://localhost:8000/ -o homepage.html
+          grep -qi '<html' homepage.html
+          grep -qi 'flutter' homepage.html
+          
       - name: Show Docker logs if a test fails
         if: failure()
         run: docker logs visionvoice-test
