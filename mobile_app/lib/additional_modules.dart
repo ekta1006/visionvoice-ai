@@ -1,11 +1,15 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'ui_translations.dart';
+import 'settings_controller.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AdditionalModuleScreen extends StatelessWidget {
   final String title;
+  final SettingsController? settings;
 
   const AdditionalModuleScreen({
     super.key,
     required this.title,
+    this.settings,
   });
 
   static const Map<String, String> descriptions = {
@@ -32,7 +36,7 @@ class AdditionalModuleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(uiT(title, settings))),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -47,34 +51,32 @@ class AdditionalModuleScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  title,
+                  uiT(title, settings),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  descriptions[title] ?? 'Module information',
+                  uiT(descriptions[title] ?? 'Module information', settings),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 24),
-                const Card(
+                Card(
                   child: Padding(
                     padding: EdgeInsets.all(20),
                     child: Column(
                       children: [
                         Icon(Icons.construction, size: 32),
                         SizedBox(height: 12),
-                        Text(
-                          'Module interface ready',
+                        Text(uiT('Module interface ready', settings),
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         SizedBox(height: 8),
-                        Text(
-                          'AI functionality is not connected yet.',
+                        Text(uiT('AI functionality is not connected yet.', settings),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -85,7 +87,7 @@ class AdditionalModuleScreen extends StatelessWidget {
                 ElevatedButton.icon(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.arrow_back),
-                  label: const Text('Back to Dashboard'),
+                  label: Text(uiT('Back to Dashboard', settings)),
                 ),
               ],
             ),

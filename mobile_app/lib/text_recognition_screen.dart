@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 
 import 'dart:convert';
 
@@ -147,8 +148,8 @@ request.fields['language'] = _selectedLanguage;
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Text copied to clipboard'),
+      SnackBar(
+        content: Text(uiT('Text copied to clipboard', widget.settings)),
       ),
     );
   }
@@ -209,13 +210,12 @@ request.fields['language'] = _selectedLanguage;
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Text Recognition'),
+        title: Text(uiT('Text Recognition', widget.settings)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text(
-            'Extract Text from Images',
+          Text(uiT('Extract Text from Images', widget.settings),
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -224,8 +224,7 @@ request.fields['language'] = _selectedLanguage;
 
           const SizedBox(height: 12),
 
-          const Text(
-            'Choose an image containing printed text.',
+          Text(uiT('Choose an image containing printed text.', widget.settings),
           ),
 
           const SizedBox(height: 24),
@@ -233,12 +232,12 @@ request.fields['language'] = _selectedLanguage;
           ElevatedButton.icon(
             onPressed: _isProcessing ? null : _chooseImage,
             icon: const Icon(Icons.image),
-            label: const Text('Choose Image'),
+            label: Text(uiT('Choose Image', widget.settings)),
           ),
           DropdownButtonFormField<String>(
 initialValue: _selectedLanguage,
-  decoration: const InputDecoration(
-    labelText: 'Select Language',
+  decoration: InputDecoration(
+    labelText: uiT('Select Language', widget.settings),
     border: OutlineInputBorder(),
   ),
   items: _languages.entries.map((entry) {
@@ -283,20 +282,20 @@ const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: _isProcessing ? null : _recognizeText,
               icon: const Icon(Icons.document_scanner),
-              label: const Text('Recognize Text'),
+              label: Text(uiT('Recognize Text', widget.settings)),
             ),
 
             if (_isProcessing) ...[
               const SizedBox(height: 20),
 
-              const Center(
+              Center(
                 child: CircularProgressIndicator(),
               ),
 
               const SizedBox(height: 8),
 
-              const Center(
-                child: Text('Recognizing text...'),
+              Center(
+                child: Text(uiT('Recognizing text...', widget.settings)),
               ),
             ],
 
@@ -314,8 +313,7 @@ const SizedBox(height: 16),
             if (_recognizedText.isNotEmpty) ...[
               const SizedBox(height: 24),
 
-              const Text(
-                'Recognized Text',
+              Text(uiT('Recognized Text', widget.settings),
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -331,7 +329,7 @@ const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: _copyText,
                 icon: const Icon(Icons.copy),
-                label: const Text('Copy Text'),
+                label: Text(uiT('Copy Text', widget.settings)),
               ),
 
               const SizedBox(height: 12),
@@ -339,7 +337,7 @@ const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: _isSpeaking ? null : _readAloud,
                 icon: const Icon(Icons.volume_up),
-                label: const Text('Read Aloud'),
+                label: Text(uiT('Read Aloud', widget.settings)),
               ),
 
               if (_isSpeaking) ...[
@@ -348,13 +346,13 @@ const SizedBox(height: 16),
                 ElevatedButton.icon(
                   onPressed: _stopReading,
                   icon: const Icon(Icons.stop),
-                  label: const Text('Stop Reading'),
+                  label: Text(uiT('Stop Reading', widget.settings)),
                 ),
               ],
             ],
           ] else
-            const Center(
-              child: Text('No image selected yet.'),
+            Center(
+              child: Text(uiT('No image selected yet.', widget.settings)),
             ),
         ],
       ),

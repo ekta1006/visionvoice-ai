@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -66,21 +67,21 @@ class _EmergencyAssistanceScreenState
     final added = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Add Emergency Contact'),
+        title: Text(uiT('Add Emergency Contact', widget.settings)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'Contact name',
+              decoration: InputDecoration(
+                labelText: uiT('Contact name', widget.settings),
               ),
             ),
             TextField(
               controller: phoneController,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Phone number',
+              decoration: InputDecoration(
+                labelText: uiT('Phone number', widget.settings),
               ),
             ),
           ],
@@ -88,7 +89,7 @@ class _EmergencyAssistanceScreenState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(uiT('Cancel', widget.settings)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -98,7 +99,7 @@ class _EmergencyAssistanceScreenState
               }
               Navigator.pop(dialogContext, true);
             },
-            child: const Text('Save'),
+            child: Text(uiT('Save', widget.settings)),
           ),
         ],
       ),
@@ -127,20 +128,18 @@ class _EmergencyAssistanceScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('SOS Simulation'),
-        content: const Text(
-          'This is only a demonstration. '
-          'No emergency message or call will be sent. '
-          'Continue with the simulation?',
+        title: Text(uiT('SOS Simulation', widget.settings)),
+        content: Text(
+          uiT('This is only a demonstration. No emergency message or call will be sent. Continue with the simulation?', widget.settings),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(uiT('Cancel', widget.settings)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Run Demo'),
+            child: Text(uiT('Run Demo', widget.settings)),
           ),
         ],
       ),
@@ -148,10 +147,8 @@ class _EmergencyAssistanceScreenState
 
     if (confirmed == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'SOS DEMO COMPLETE — No real alert was sent.',
-          ),
+        SnackBar(
+          content: Text(uiT('SOS DEMO COMPLETE — No real alert was sent.', widget.settings)),
         ),
       );
     }
@@ -168,10 +165,10 @@ class _EmergencyAssistanceScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency Assistance'),
+        title: Text(uiT('Emergency Assistance', widget.settings)),
       ),
       body: loading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
@@ -181,8 +178,7 @@ class _EmergencyAssistanceScreenState
                   color: Colors.red,
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Emergency Assistance',
+                Text(uiT('Emergency Assistance', widget.settings),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 24,
@@ -190,16 +186,15 @@ class _EmergencyAssistanceScreenState
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Demo mode: This screen does not contact '
-                  'emergency services or send messages.',
+                Text(
+                  uiT('Demo mode: This screen does not contact emergency services or send messages.', widget.settings),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
                   onPressed: simulateSOS,
                   icon: const Icon(Icons.warning_amber),
-                  label: const Text('SOS — DEMO ONLY'),
+                  label: Text(uiT('SOS — DEMO ONLY', widget.settings)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red,
                     foregroundColor: Colors.white,
@@ -209,9 +204,8 @@ class _EmergencyAssistanceScreenState
                 const SizedBox(height: 28),
                 Row(
                   children: [
-                    const Expanded(
-                      child: Text(
-                        'Emergency Contacts',
+                    Expanded(
+                      child: Text(uiT('Emergency Contacts', widget.settings),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
@@ -221,14 +215,14 @@ class _EmergencyAssistanceScreenState
                     IconButton(
                       onPressed: addContact,
                       icon: const Icon(Icons.person_add),
-                      tooltip: 'Add contact',
+                      tooltip: uiT('Add contact', widget.settings),
                     ),
                   ],
                 ),
                 if (contacts.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Text('No emergency contacts saved yet.'),
+                    child: Text(uiT('No emergency contacts saved yet.', widget.settings)),
                   ),
                 ...contacts.asMap().entries.map((entry) {
                   final index = entry.key;
@@ -241,30 +235,25 @@ class _EmergencyAssistanceScreenState
                       subtitle: Text(contact['phone'] ?? ''),
                       trailing: IconButton(
                         icon: const Icon(Icons.delete_outline),
-                        tooltip: 'Remove contact',
+                        tooltip: uiT('Remove contact', widget.settings),
                         onPressed: () => removeContact(index),
                       ),
                     ),
                   );
                 }),
                 const SizedBox(height: 24),
-                const Text(
-                  'Safety Information',
+                Text(uiT('Safety Information', widget.settings),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Card(
+                Card(
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: Text(
-                      'If you are in immediate danger, '
-                      'contact your local emergency services '
-                      'using your phone.\n\n'
-                      'Move to a safer location if possible '
-                      'and inform a trusted person.',
+                      uiT('If you are in immediate danger, contact your local emergency services using your phone.\n\nMove to a safer location if possible and inform a trusted person.', widget.settings),
                     ),
                   ),
                 ),

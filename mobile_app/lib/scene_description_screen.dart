@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -158,7 +159,7 @@ class _SceneDescriptionScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scene Description'),
+        title: Text(uiT('Scene Description', widget.settings)),
       ),
       body: SafeArea(
         child: ListView(
@@ -169,8 +170,7 @@ class _SceneDescriptionScreenState
               size: 72,
             ),
             const SizedBox(height: 16),
-            const Text(
-              'AI Scene Description',
+            Text(uiT('AI Scene Description', widget.settings),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 24,
@@ -178,8 +178,7 @@ class _SceneDescriptionScreenState
               ),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Choose a photo to describe its surroundings.',
+            Text(uiT('Choose a photo to describe its surroundings.', widget.settings),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -189,12 +188,12 @@ class _SceneDescriptionScreenState
                   ? null
                   : _selectImage,
               icon: const Icon(Icons.upload_file),
-              label: const Text('Upload Image'),
+              label: Text(uiT('Upload Image', widget.settings)),
             ),
 
             if (_loading || _describing) ...[
               const SizedBox(height: 20),
-              const Center(
+              Center(
                 child: CircularProgressIndicator(),
               ),
               const SizedBox(height: 8),
@@ -239,14 +238,13 @@ class _SceneDescriptionScreenState
                     ? null
                     : _describeScene,
                 icon: const Icon(Icons.auto_awesome),
-                label: const Text('Describe Scene'),
+                label: Text(uiT('Describe Scene', widget.settings)),
               ),
             ],
 
             if (_description != null) ...[
               const SizedBox(height: 24),
-              const Text(
-                'AI Description',
+              Text(uiT('AI Description', widget.settings),
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,

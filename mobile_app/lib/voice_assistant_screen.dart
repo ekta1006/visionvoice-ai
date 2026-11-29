@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 import 'speak_for_me_screen.dart';
 import 'live_captions_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -256,7 +257,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Voice Assistant'),
+        title: Text(uiT('Voice Assistant', widget.settings)),
       ),
       body: SafeArea(
         child: ListView(
@@ -270,8 +271,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            Text(
-              _status,
+            Text(uiT(_status, widget.settings),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 18,
@@ -282,9 +282,9 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
             TextField(
               controller: _controller,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Voice or typed command',
-                hintText: 'Example: open text recognition',
+              decoration: InputDecoration(
+                labelText: uiT('Voice or typed command', widget.settings),
+                hintText: uiT('Example: open text recognition', widget.settings),
                 border: OutlineInputBorder(),
               ),
             ),
@@ -294,23 +294,22 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
                   ? _startListening
                   : null,
               icon: const Icon(Icons.mic),
-              label: const Text('Start Listening'),
+              label: Text(uiT('Start Listening', widget.settings)),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: _listening ? _stopListening : null,
               icon: const Icon(Icons.stop),
-              label: const Text('Stop Listening'),
+              label: Text(uiT('Stop Listening', widget.settings)),
             ),
             const SizedBox(height: 12),
             ElevatedButton.icon(
               onPressed: _runCommand,
               icon: const Icon(Icons.play_arrow),
-              label: const Text('Run Command'),
+              label: Text(uiT('Run Command', widget.settings)),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Assistant Response',
+            Text(uiT('Assistant Response', widget.settings),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -321,7 +320,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: SelectableText(
-                  _response,
+                  uiT(_response, widget.settings),
                   style: const TextStyle(fontSize: 18),
                 ),
               ),
@@ -330,7 +329,7 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
             OutlinedButton.icon(
               onPressed: () => _speak(_response),
               icon: const Icon(Icons.volume_up),
-              label: const Text('Read Response Aloud'),
+              label: Text(uiT('Read Response Aloud', widget.settings)),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
@@ -338,13 +337,10 @@ class _VoiceAssistantScreenState extends State<VoiceAssistantScreen> {
                 await _tts.stop();
               },
               icon: const Icon(Icons.volume_off),
-              label: const Text('Stop Speaking'),
+              label: Text(uiT('Stop Speaking', widget.settings)),
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Available commands: hello, help, time, date, '
-              'open text recognition, open live captions, '
-              'open speak for me, stop speaking.',
+            Text(uiT('Available commands: hello, help, time, date, open text recognition, open live captions, open speak for me, stop speaking.', widget.settings),
               textAlign: TextAlign.center,
             ),
           ],

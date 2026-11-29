@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -97,7 +98,7 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Object Detection'),
+        title: Text(uiT('Object Detection', widget.settings)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -105,7 +106,7 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
           ElevatedButton.icon(
             onPressed: loading ? null : detectObjects,
             icon: const Icon(Icons.photo_library),
-            label: const Text('Select Image and Detect Objects'),
+            label: Text(uiT('Select Image and Detect Objects', widget.settings)),
           ),
           const SizedBox(height: 20),
           if (imageBytes != null)
@@ -115,7 +116,7 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
               fit: BoxFit.contain,
             ),
           if (loading)
-            const Center(
+            Center(
               child: CircularProgressIndicator(),
             ),
           if (error != null)
@@ -125,15 +126,14 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
             ),
           if (!loading && error == null && imageBytes != null) ...[
             const SizedBox(height: 20),
-            const Text(
-              'Detected Objects',
+            Text(uiT('Detected Objects', widget.settings),
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
             ),
             if (objects.isEmpty)
-              const Text('No objects detected.'),
+              Text(uiT('No objects detected.', widget.settings)),
             ...objects.map((item) {
               final detection = item as Map<String, dynamic>;
               final name = detection['object'] as String;
@@ -143,7 +143,7 @@ class _ObjectDetectionScreenState extends State<ObjectDetectionScreen> {
               return ListTile(
                 leading: const Icon(Icons.visibility),
                 title: Text(name),
-                subtitle: Text('Confidence: $confidence%'),
+                subtitle: Text('${uiT('Confidence', widget.settings)}: $confidence%'),
               );
             }),
           ],

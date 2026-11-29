@@ -241,7 +241,7 @@ class DashboardScreen extends StatelessWidget {
                             if (module.title == 'Object Detection') {
   return ObjectDetectionScreen(settings: settings);
 }
-return AdditionalModuleScreen(title: module.title);
+return AdditionalModuleScreen(title: module.title, settings: settings);
                           }
                         ),
                       );
@@ -308,7 +308,7 @@ class ModuleScreen extends StatelessWidget {
                   style: const TextStyle(fontSize: 17),
                 ),
                 const SizedBox(height: 24),
-                const Text(
+                Text(
                   'Feature development coming next.',
                   textAlign: TextAlign.center,
                 ),
@@ -316,7 +316,7 @@ class ModuleScreen extends StatelessWidget {
                 ElevatedButton.icon(
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.arrow_back),
-                  label: const Text('Back to Dashboard'),
+                  label: Text('Back to Dashboard'),
                 ),
               ],
             ),

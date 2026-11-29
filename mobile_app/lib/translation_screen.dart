@@ -1,4 +1,5 @@
 import 'settings_controller.dart';
+import 'ui_translations.dart';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -220,13 +221,12 @@ class _TranslationScreenState extends State<TranslationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Language Translation')),
+      appBar: AppBar(title: Text(uiT('Language Translation', widget.settings))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const Text(
-              'Enter text',
+            Text(uiT('Enter text', widget.settings),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -237,9 +237,9 @@ class _TranslationScreenState extends State<TranslationScreen> {
               controller: textController,
               maxLines: 5,
               maxLength: 3000,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 border: OutlineInputBorder(),
-                hintText: 'Type or paste text here',
+                hintText: uiT('Type or paste text here', widget.settings),
               ),
             ),
             const SizedBox(height: 16),
@@ -249,25 +249,24 @@ class _TranslationScreenState extends State<TranslationScreen> {
                   : _toggleMicrophone,
               icon: Icon(_listening ? Icons.mic_off : Icons.mic),
               label: Text(
-                _listening ? 'Stop Listening' : 'Speak English',
+                uiT(_listening ? 'Stop Listening' : 'Speak English', widget.settings),
               ),
             ),
             const SizedBox(height: 8),
-            Text(
-              _microphoneStatus,
+            Text(uiT(_microphoneStatus, widget.settings),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: sourceLanguage,
-              decoration: const InputDecoration(
-                labelText: 'From',
+              decoration: InputDecoration(
+                labelText: uiT('From', widget.settings),
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(
+                DropdownMenuItem(
                   value: 'auto',
-                  child: Text('Detect automatically'),
+                  child: Text(uiT('Detect automatically', widget.settings)),
                 ),
                 ...languages.entries.map(
                   (entry) => DropdownMenuItem(
@@ -287,8 +286,8 @@ class _TranslationScreenState extends State<TranslationScreen> {
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: targetLanguage,
-              decoration: const InputDecoration(
-                labelText: 'To',
+              decoration: InputDecoration(
+                labelText: uiT('To', widget.settings),
                 border: OutlineInputBorder(),
               ),
               items: languages.entries.map(
@@ -310,12 +309,12 @@ class _TranslationScreenState extends State<TranslationScreen> {
               onPressed: isLoading ? null : translate,
               icon: const Icon(Icons.translate),
               label: Text(
-                isLoading ? 'Translating...' : 'Translate',
+                uiT(isLoading ? 'Translating...' : 'Translate', widget.settings),
               ),
             ),
             if (isLoading) ...[
               const SizedBox(height: 20),
-              const Center(child: CircularProgressIndicator()),
+              Center(child: CircularProgressIndicator()),
             ],
             if (errorMessage.isNotEmpty) ...[
               const SizedBox(height: 20),
@@ -328,8 +327,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
             ],
             if (translatedText.isNotEmpty) ...[
               const SizedBox(height: 28),
-              const Text(
-                'Translation result',
+              Text(uiT('Translation result', widget.settings),
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -339,7 +337,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
               ElevatedButton.icon(
                 onPressed: speakTranslation,
                 icon: const Icon(Icons.volume_up),
-                label: const Text('Speak Translation'),
+                label: Text(uiT('Speak Translation', widget.settings)),
               ),
               const SizedBox(height: 12),
               Semantics(
