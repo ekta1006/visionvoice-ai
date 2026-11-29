@@ -28,6 +28,8 @@ app.add_middleware(
         "http://127.0.0.1:3002",
         "http://127.0.0.1:3010",
         "http://localhost:3010",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
@@ -200,8 +202,16 @@ def translate_text(request: TranslationRequest):
     }
 
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+web_dir = Path("/app/mobile_app/build/web")
+
+if not web_dir.is_dir():
+    web_dir = Path(__file__).resolve().parent.parent / "mobile_app" / "build" / "web"
+
 app.mount(
     "/",
-    StaticFiles(directory="/app/mobile_app/build/web", html=True),
+    StaticFiles(directory=str(web_dir), html=True),
     name="flutter",
 )

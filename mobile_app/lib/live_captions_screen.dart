@@ -8,11 +8,24 @@ class LiveCaptionsScreen extends StatefulWidget {
   const LiveCaptionsScreen({super.key, this.settings});
   final SettingsController? settings;
 
-  @override
+   @override
   State<LiveCaptionsScreen> createState() => _LiveCaptionsScreenState();
 }
 
 class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
+  String tr(String english, String hindi, String marathi, String kannada) {
+    switch (widget.settings?.selectedLanguage ?? 'English') {
+      case 'Hindi':
+        return hindi;
+      case 'Marathi':
+        return marathi;
+      case 'Kannada':
+        return kannada;
+      default:
+        return english;
+    }
+  }
+
   final stt.SpeechToText _speech = stt.SpeechToText();
 
   bool _ready = false;
@@ -24,7 +37,7 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
 
   String _completedText = '';
   String _currentText = '';
-  String _status = 'Tap Start Captions to begin.';
+  String _status = '';
 
   Timer? _restartTimer;
 
@@ -103,7 +116,12 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
       }
 
       setState(() {
-        _status = 'Listening...';
+        _status = tr(
+  'Listening...',
+  'सुन रहा है...',
+  'ऐकत आहे...',
+  'ಆಲಿಸಲಾಗುತ್ತಿದೆ...',
+);
       });
     } catch (error) {
       if (mounted) {
@@ -138,7 +156,12 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
             if (status == 'done' || status == 'notListening') {
               setState(() {
                 _saveCurrentText();
-                _status = 'Restarting listening...';
+                _status = tr(
+  'Restarting listening...',
+  'फिर से सुनना शुरू हो रहा है...',
+  'पुन्हा ऐकणे सुरू होत आहे...',
+  'ಮತ್ತೆ ಆಲಿಸಲು ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ...',
+);
               });
 
               _scheduleRestart();
@@ -201,27 +224,9 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
         return;
       }
 
-      final locales = await _speech.locales();
-
-      if (!mounted || !_shouldListen) return;
-
-      final matchingLocales = locales.where((locale) {
-        final normalized = locale.localeId.replaceAll('-', '_');
-        return normalized.toLowerCase() ==
-            requestedLocale.toLowerCase();
-      }).toList();
-
-      if (matchingLocales.isEmpty) {
-        _shouldListen = false;
-        setState(() {
-          _status =
-              '$selectedLanguage speech recognition is unavailable '
-              'on this device.';
-        });
-        return;
-      }
-
-      _recognitionLocale = matchingLocales.first.localeId;
+      // Try the selected language directly, as the Voice Assistant does.
+// Browser locale lists may be incomplete.
+_recognitionLocale = requestedLocale;
 
       await _listenAgain();
     } catch (error) {
@@ -254,7 +259,12 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
 
     setState(() {
       _saveCurrentText();
-      _status = 'Captions stopped.';
+     _status = tr(
+  'Captions stopped.',
+  'कैप्शन बंद हो गए।',
+  'उपशीर्षके थांबली.',
+  'ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ನಿಲ್ಲಿಸಲಾಗಿದೆ.',
+);
     });
   }
 
@@ -269,7 +279,16 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Live Captions')),
+      appBar: AppBar(
+  title: Text(
+    tr(
+      'Live Captions',
+      'लाइव कैप्शन',
+      'थेट उपशीर्षके',
+      'ನೇರ ಉಪಶೀರ್ಷಿಕೆಗಳು',
+    ),
+  ),
+),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -277,16 +296,31 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
             children: [
               const Icon(Icons.closed_caption, size: 60),
               const SizedBox(height: 16),
-              const Text(
-                'Live Speech-to-Text Captions',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
+             Text(
+  tr(
+    'Live Speech-to-Text Captions',
+    'बोली गई बातों के लाइव कैप्शन',
+    'बोलण्याचे थेट मजकूर उपशीर्षक',
+    'ಮಾತಿನ ನೇರ ಪಠ್ಯ ಉಪಶೀರ್ಷಿಕೆಗಳು',
+  ),
+  style: const TextStyle(
+    fontSize: 22,
+    fontWeight: FontWeight.bold,
+  ),
+  textAlign: TextAlign.center,
+),
               const SizedBox(height: 12),
-              Text(_status, textAlign: TextAlign.center),
+              Text(
+  _status.isEmpty
+      ? tr(
+          'Tap Start Captions to begin.',
+          'शुरू करने के लिए कैप्शन शुरू करें दबाएँ।',
+          'सुरू करण्यासाठी उपशीर्षके सुरू करा दाबा.',
+          'ಪ್ರಾರಂಭಿಸಲು ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿ ಒತ್ತಿರಿ.',
+        )
+      : _status,
+  textAlign: TextAlign.center,
+),
               const SizedBox(height: 20),
               Expanded(
                 child: Container(
@@ -299,8 +333,13 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
                   child: SingleChildScrollView(
                     child: SelectableText(
                       _captions.isEmpty
-                          ? 'Recognized speech will appear here.'
-                          : _captions,
+    ? tr(
+        'Recognized speech will appear here.',
+        'पहचानी गई आवाज़ का टेक्स्ट यहाँ दिखाई देगा।',
+        'ओळखलेल्या भाषणाचा मजकूर येथे दिसेल.',
+        'ಗುರುತಿಸಲಾದ ಮಾತಿನ ಪಠ್ಯ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.',
+      )
+    : _captions,
                       style: const TextStyle(fontSize: 24),
                     ),
                   ),
@@ -314,10 +353,20 @@ class _LiveCaptionsScreenState extends State<LiveCaptionsScreen> {
                   _shouldListen ? Icons.stop : Icons.mic,
                 ),
                 label: Text(
-                  _shouldListen
-                      ? 'Stop Captions'
-                      : 'Start Captions',
-                ),
+  _shouldListen
+      ? tr(
+          'Stop Captions',
+          'कैप्शन बंद करें',
+          'उपशीर्षके थांबवा',
+          'ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ನಿಲ್ಲಿಸಿ',
+        )
+      : tr(
+          'Start Captions',
+          'कैप्शन शुरू करें',
+          'उपशीर्षके सुरू करा',
+          'ಉಪಶೀರ್ಷಿಕೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಿ',
+        ),
+),
               ),
             ],
           ),
