@@ -1,7 +1,4 @@
-import os
-from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from deep_translator import MyMemoryTranslator
 from fastapi.middleware.cors import CORSMiddleware
@@ -30,6 +27,8 @@ app.add_middleware(
         "http://localhost:3010",
         "http://localhost:8080",
         "http://127.0.0.1:8080",
+        "http://127.0.0.1:8084",
+        "http://localhost:8084",
     ],
     allow_methods=["*"],
     allow_headers=["*"],
@@ -46,22 +45,12 @@ readers = {}
 
 @app.get("/")
 def home():
-    index_file = "/app/mobile_app/build/web/index.html"
+    return {"app": "VisionVoice AI", "status": "Backend running"}
 
-    if not os.path.isfile(index_file):
-        raise HTTPException(
-            status_code=503,
-            detail="Flutter dashboard not found",
-        )
-
-    return FileResponse(index_file)
 
 @app.get("/api/v1/health")
 def health():
-    return {
-        "success": True,
-        "backend": "online",
-    }
+    return {"success": True, "backend": "online"}
 
 
 @app.get("/languages")
@@ -81,51 +70,25 @@ async def recognize_text(
     language: str = Form("en"),
 ):
     if language not in LANGUAGES:
-        raise HTTPException(
-            status_code=400,
-            detail="Unsupported language",
-        )
+        raise HTTPException(status_code=400, detail="Unsupported language")
 
     image_bytes = await file.read()
-
     if len(image_bytes) > 10 * 1024 * 1024:
-        raise HTTPException(
-            status_code=413,
-            detail="Image must be smaller than 10 MB",
-        )
+        raise HTTPException(status_code=413, detail="Image must be smaller than 10 MB")
 
     try:
         image = Image.open(io.BytesIO(image_bytes))
         image.verify()
-
-        image = Image.open(
-            io.BytesIO(image_bytes)
-        ).convert("RGB")
-
+        image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         image_array = np.array(image)
-
     except (UnidentifiedImageError, OSError, ValueError):
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid image",
-        )
+        raise HTTPException(status_code=400, detail="Invalid image")
 
     if language not in readers:
-        readers[language] = easyocr.Reader(
-            LANGUAGES[language],
-            gpu=False,
-        )
+        readers[language] = easyocr.Reader(LANGUAGES[language], gpu=False)
 
-    results = readers[language].readtext(
-        image_array,
-        detail=0,
-        paragraph=True,
-    )
-
-    return {
-        "text": "\n\n".join(results),
-        "language": language,
-    }
+    results = readers[language].readtext(image_array, detail=0, paragraph=True)
+    return {"text": "\n\n".join(results), "language": language}
 
 
 class TranslationRequest(BaseModel):
@@ -140,58 +103,35 @@ TRANSLATION_LANGUAGES = {
     "mr": "Marathi",
 }
 
+TRANSLATOR_CODES = {
+    "en": "en-GB",
+    "hi": "hi-IN",
+    "mr": "mr-IN",
+}
+
 
 @app.post("/translate")
 def translate_text(request: TranslationRequest):
     text = request.text.strip()
-
     if not text:
-        raise HTTPException(
-            status_code=400,
-            detail="Please enter text to translate",
-        )
-
+        raise HTTPException(status_code=400, detail="Please enter text to translate")
     if len(text) > 3000:
-        raise HTTPException(
-            status_code=400,
-            detail="Text must be 3000 characters or fewer",
-        )
-
+        raise HTTPException(status_code=400, detail="Text must be 3000 characters or fewer")
     if request.target_language not in TRANSLATION_LANGUAGES:
-        raise HTTPException(
-            status_code=400,
-            detail="Unsupported target language",
-        )
-
-    if (
-        request.source_language != "auto"
-        and request.source_language not in TRANSLATION_LANGUAGES
-    ):
-        raise HTTPException(
-            status_code=400,
-            detail="Unsupported source language",
-        )
+        raise HTTPException(status_code=400, detail="Unsupported target language")
+    if request.source_language != "auto" and request.source_language not in TRANSLATION_LANGUAGES:
+        raise HTTPException(status_code=400, detail="Unsupported source language")
 
     try:
         translated = MyMemoryTranslator(
-            source={
-                "auto": "auto",
-                "en": "en-GB",
-                "hi": "hi-IN",
-                "mr": "mr-IN",
-            }[request.source_language],
-            target={
-                "en": "en-GB",
-                "hi": "hi-IN",
-                "mr": "mr-IN",
-            }[request.target_language],
+            source="auto" if request.source_language == "auto" else TRANSLATOR_CODES[request.source_language],
+            target=TRANSLATOR_CODES[request.target_language],
         ).translate(text)
-
-    except Exception:
+    except Exception as exc:
         raise HTTPException(
             status_code=503,
             detail="Translation service unavailable. Check your internet connection.",
-        )
+        ) from exc
 
     return {
         "success": True,
@@ -200,18 +140,3 @@ def translate_text(request: TranslationRequest):
         "source_language": request.source_language,
         "target_language": request.target_language,
     }
-
-
-from pathlib import Path
-from fastapi.staticfiles import StaticFiles
-
-web_dir = Path("/app/mobile_app/build/web")
-
-if not web_dir.is_dir():
-    web_dir = Path(__file__).resolve().parent.parent / "mobile_app" / "build" / "web"
-
-app.mount(
-    "/",
-    StaticFiles(directory=str(web_dir), html=True),
-    name="flutter",
-)

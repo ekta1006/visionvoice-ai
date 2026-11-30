@@ -139,7 +139,7 @@ class _TranslationScreenState extends State<TranslationScreen> {
     'mr': 'Marathi',
   };
 
-  String sourceLanguage = 'auto';
+  String sourceLanguage = 'en';
   String targetLanguage = 'hi';
   String translatedText = '';
   String errorMessage = '';
@@ -168,8 +168,8 @@ class _TranslationScreenState extends State<TranslationScreen> {
             headers: {'Content-Type': 'application/json'},
             body: jsonEncode({
               'text': text,
-              'source_language': sourceLanguage,
-              'target_language': targetLanguage,
+              'source_language': {'English': 'en', 'Hindi': 'hi', 'Marathi': 'mr'}[sourceLanguage] ?? sourceLanguage,
+              'target_language': {'English': 'en', 'Hindi': 'hi', 'Marathi': 'mr'}[targetLanguage] ?? targetLanguage,
             }),
           )
           .timeout(const Duration(seconds: 30));
@@ -196,12 +196,11 @@ class _TranslationScreenState extends State<TranslationScreen> {
               data['detail']?.toString() ?? 'Translation failed.';
         });
       }
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
 
       setState(() {
-        errorMessage =
-            'Cannot connect to translation service. Check the backend and internet connection.';
+        errorMessage = 'Translation request failed: $error';
       });
     } finally {
       if (mounted) {
@@ -366,6 +365,10 @@ class _TranslationScreenState extends State<TranslationScreen> {
     );
   }
 }
+
+
+
+
 
 
 
